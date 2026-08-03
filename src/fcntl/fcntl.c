@@ -17,6 +17,7 @@ int fcntl(int fd, int cmd, ...)
 		case F_SETFD:
 		case F_SETFL:
 		case F_NOTIFY:
+		case F_DUPFD_QUERY:
 		case F_SETSIG:
 		case F_SETOWN:
 		case F_SETPIPE_SZ:

@@ -145,11 +145,6 @@ static int shard_resize(shard_t *shard, size_t nel) {
 
 	if (new_entries == MAP_FAILED) return errno;
 
-#ifdef __CHERI_PURE_CAPABILITY__
-	new_entries = __builtin_cheri_bounds_set(new_entries, map_size);
-	new_entries = __builtin_cheri_perms_and(new_entries, MUSL_CAP_PROT_MALLOC);
-#endif
-
 	size_t old_mask = shard->mask;
 	MALLOCMAP_ENTRY *old_entries = shard->entries;
 
@@ -190,11 +185,6 @@ int mallocmap_create(size_t nel, struct __mallocmap_tab *htab) {
 		PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
 
 	if (shards == MAP_FAILED) return ENOMEM;
-
-#ifdef __CHERI_PURE_CAPABILITY__
-	shards = __builtin_cheri_bounds_set(shards, map_size);
-	shards = __builtin_cheri_perms_and(shards, MUSL_CAP_PROT_MALLOC);
-#endif
 
 	size_t per_shard_nel = nel / NUM_SHARDS;
 	if (per_shard_nel < MINSIZE) per_shard_nel = MINSIZE;

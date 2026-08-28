@@ -190,12 +190,6 @@ static void *__expand_heap(size_t *pn)
 		MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
 	if (area == MAP_FAILED) return 0;
 
-#ifdef __CHERI_PURE_CAPABILITY__
-	/* TODO: Remove after mmap implementation. */
-	area = __builtin_cheri_bounds_set(area, n);
-	area = __builtin_cheri_perms_and(area, MUSL_CAP_PROT_MALLOC);
-#endif
-
 	*pn = n;
 	mmap_step++;
 	return area;
@@ -312,12 +306,6 @@ void *malloc(size_t n)
 			MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
 		if (base == MAP_FAILED) return 0;
 
-#ifdef __CHERI_PURE_CAPABILITY__
-	/* TODO: Remove after mmap implementation. */
-	base = __builtin_cheri_bounds_set(base, len);
-	base = __builtin_cheri_perms_and(base, MUSL_CAP_PROT_MALLOC);
-#endif
-		
 		c = (void *)(base + SIZE_ALIGN - OVERHEAD);
 		c->csize = len - (SIZE_ALIGN - OVERHEAD);
 		c->psize = SIZE_ALIGN - OVERHEAD;

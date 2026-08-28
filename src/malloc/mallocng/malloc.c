@@ -118,9 +118,6 @@ struct meta *alloc_meta(void)
 			if (p==MAP_FAILED) return 0;
 #ifdef __CHERI_PURE_CAPABILITY__
 			p = restrict_perms(p);
-			/* TODO: Remove after mmap implementation. */
-			p = __builtin_cheri_bounds_set(p, n*pagesize);
-			p = __builtin_cheri_perms_and(p, MUSL_CAP_PROT_MALLOC);
 #endif
 			ctx.avail_meta_areas = p + pagesize;
 			ctx.avail_meta_area_count = (n-1)*(pagesize>>12);
@@ -293,9 +290,6 @@ static struct meta *alloc_group(int sc, size_t req)
 		}
 #ifdef __CHERI_PURE_CAPABILITY__
 		p = restrict_perms(p);
-		/* TODO: Remove after mmap implementation. */
-		p = __builtin_cheri_bounds_set(p, needed);
-		p = __builtin_cheri_perms_and(p, MUSL_CAP_PROT_MALLOC);
 #endif
 		m->maplen = needed>>12;
 		ctx.mmap_counter++;
@@ -364,9 +358,6 @@ void *malloc_aligned(size_t n, size_t align)
 		if (p==MAP_FAILED) return 0;
 #ifdef __CHERI_PURE_CAPABILITY__
 		p = restrict_perms(p);
-		/* TODO: Remove after mmap implementation. */
-		p = __builtin_cheri_bounds_set(p, ((needed+4095)/4096) * 4096);
-		p = __builtin_cheri_perms_and(p, MUSL_CAP_PROT_MALLOC);
 #endif
 		wrlock();
 		step_seq();
